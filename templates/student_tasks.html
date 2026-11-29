@@ -1,0 +1,43 @@
+{% extends "layout.html" %}
+{% block content %}
+<h2>Student Tasks report</h2>
+<!-- Content for student tasks report goes here -->
+<table id="student_Tasks_Table" class="table table-striped table-bordered mt-4">
+    <thead class="table-dark">
+        <tr>
+            <th>ID</th>
+            <th>Student Name</th>
+            <th>Task</th>
+            <th>Status</th>
+            <th>Marks</th>
+            <th>Maximum Marks</th>
+            <th>Submission Date</th>
+            <th>Remarks</th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+        {% for record in task_records %}
+        <tr>
+            <td>{{ record.student_task_id }}</td>
+            <td>{{ record.first_name }} {{ record.last_name }}</td>
+            <td>{{ record.task_name }}</td>
+            <td>{{ record.submission_status }}</td>
+            <td>{{ record.marks_obtained }}</td>
+            <td>{{ record.maximum_marks }}</td>
+            <td>{{ record.submission_date }}</td>
+            <td>{{ record.remarks }}</td>
+        </tr>
+        {% endfor %}
+
+    </tbody>
+{% endblock %}
+{% block scripts %}
+<script>
+    $(document).ready(function () {
+        $('#student_Tasks_Table').DataTable();
+    });
+</script>
+
+{% endblock %}  
